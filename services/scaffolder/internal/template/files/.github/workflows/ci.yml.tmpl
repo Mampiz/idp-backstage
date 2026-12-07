@@ -43,7 +43,7 @@ jobs:
         run: |
           # The operator's admission webhook rejects :latest and untagged
           # images, so every tag published here is an explicit immutable one.
-          echo "sha=${IMAGE}:${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+          echo "sha=${IMAGE,,}:${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
 
       - uses: docker/build-push-action@v6
         with:
