@@ -48,6 +48,25 @@ make dev          # Postgres, both Go services, Backstage
 Backstage comes up on <http://localhost:3000>. Full instructions in
 [Getting started](docs/getting-started.md); `make help` lists every target.
 
+## Release images
+
+Each release publishes the two Go services as multi-arch images, and attaches
+manifests that use them:
+
+- `ghcr.io/mampiz/idp-backstage/status-api:0.1.0`
+- `ghcr.io/mampiz/idp-backstage/scaffolder:0.1.0`
+
+On a cluster that already has webapp-operator (`make bootstrap`):
+
+```bash
+kubectl apply -f https://github.com/Mampiz/idp-backstage/releases/download/v0.1.0/status-api.yaml
+kubectl apply -f https://github.com/Mampiz/idp-backstage/releases/download/v0.1.0/scaffolder.yaml
+```
+
+The scaffolder reads a GitHub token from the `scaffolder-github` secret
+(`make scaffolder-secret`) and creates repositories under the `GITHUB_OWNER`
+set in its manifest.
+
 ## How it works
 
 ```mermaid
