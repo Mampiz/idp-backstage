@@ -90,11 +90,9 @@ handled on this side:
   the webhooks fail closed, *every* `WebApp` apply is rejected. `make bootstrap`
   installs it and the F0 verifier asserts the bundle was injected, because that
   is the most likely failure and the hardest to read from the error message.
-- **The operator's ClusterRole has no rule for `events`**, so every event its
-  recorder emits is rejected by the API server. Reconciliation still works, but
-  `kubectl describe webapp` shows nothing. A supplemental ClusterRole is applied
-  here, documented with the reason and the condition for deleting it. The real
-  fix belongs upstream.
+- **The operator's ClusterRole had no rule for `events`**, so every event its
+  recorder emitted was rejected by the API server. This repository carried a
+  supplemental ClusterRole until operator v1.1.3 added the rule.
 
 Its shipped sample also uses `nginx:latest`, which its own validating webhook
 rejects — the official example does not pass its own validation.

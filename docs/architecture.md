@@ -111,7 +111,7 @@ platform around it:
 - **With autoscaling enabled it stops managing replicas.** That is why the API
   reports `desired`, `effective` and `ready` separately.
 
-It also has two gaps that this repository works around without touching it: its
-install manifest needs cert-manager and does not say so, and its ClusterRole has
-no rule for `events`. Both are covered in
+Consuming it also turned up two gaps: its webhook install manifest needs
+cert-manager, and until v1.1.3 its ClusterRole had no rule for `events`. Both are
+covered in
 [design decisions](decisions.md#things-found-in-the-operator-while-consuming-it).

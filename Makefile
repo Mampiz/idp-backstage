@@ -11,7 +11,7 @@ CLUSTER_NAME         ?= idp-local
 KUBE_CONTEXT         ?= kind-$(CLUSTER_NAME)
 KIND_CONFIG          ?= infra/kind/idp-local.yaml
 CERT_MANAGER_VERSION ?= v1.21.1
-OPERATOR_VERSION     ?= v1.0.0
+OPERATOR_VERSION     ?= v1.1.3
 OPERATOR_INSTALL_URL ?= https://raw.githubusercontent.com/Mampiz/webapp-operator/$(OPERATOR_VERSION)/dist/install-with-webhooks.yaml
 STATUS_API_IMAGE     ?= idp/status-api:dev
 SCAFFOLDER_IMAGE     ?= idp/scaffolder:dev
@@ -62,13 +62,10 @@ cert-manager: ## Install cert-manager (REQUIRED: the operator's webhooks need CA
 	@KUBE_CONTEXT=$(KUBE_CONTEXT) ./infra/scripts/wait-cert-manager.sh
 
 .PHONY: operator-install
-operator-install: ## Install webapp-operator $(OPERATOR_VERSION) from its dist/install.yaml
+operator-install: ## Install webapp-operator $(OPERATOR_VERSION) from its dist/install-with-webhooks.yaml
 	$(KUBECTL) apply -f $(OPERATOR_INSTALL_URL)
 	$(KUBECTL) -n webapp-operator-system wait deployment/webapp-operator-controller-manager \
 		--for=condition=Available --timeout=300s
-	@# Upstream gap: the operator emits events but its ClusterRole has no rule for
-	@# them, so every event is rejected. See infra/operator/events-rbac.yaml.
-	$(KUBECTL) apply -f infra/operator/events-rbac.yaml
 	@# Available is not the same as serving, and the webhooks fail closed.
 	@KUBE_CONTEXT=$(KUBE_CONTEXT) ./infra/scripts/wait-operator-webhook.sh
 
