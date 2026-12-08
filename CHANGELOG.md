@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- webapp-operator v1.0.0 -> v1.1.3.
+- webapp-operator v1.0.0 -> v1.1.4.
 
 ### Removed
 - The supplemental `events` ClusterRole, now part of the operator.
