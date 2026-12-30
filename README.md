@@ -14,10 +14,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/assets/demo.gif" width="820" alt="The form is filled in, a repository appears on GitHub, pods start, and the page follows the cluster">
+  <img src="docs/assets/demo.gif" width="820" alt="Eight steps: pick a template, fill in the form, get a repository and a running service, and see its page follow the cluster">
 </p>
 
-Nothing in the recording is staged. The repository is created, the pods start, and at the end somebody runs `kubectl scale` in a terminal while the page follows.
+Nothing in it is staged. The repository is created and the pods start. At the end the number of replicas changes from a terminal, and the page shows two of four ready. The recording is cut and paused so that it can be read.
 
 ## What one form gives you
 

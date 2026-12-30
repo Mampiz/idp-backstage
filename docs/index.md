@@ -12,8 +12,9 @@ cluster: no manifest to copy, no second tool, no ticket to the platform team.
 ![Creating a service, end to end](assets/demo.gif)
 
 Everything in that recording is real: a GitHub repository is created, a custom
-resource is applied, pods start, and the last few seconds are somebody running
-`kubectl scale` outside Backstage while the page follows along.
+resource is applied and pods start. At the end the number of replicas changes
+with `kubectl`, outside Backstage, and the page follows. The recording is cut and
+paused so that it can be read.
 
 ## What you get
 

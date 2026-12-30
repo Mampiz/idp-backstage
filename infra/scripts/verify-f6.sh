@@ -69,7 +69,11 @@ done
 pass "all four screenshots present"
 
 step "5. The README carries the diagram and the demo"
-grep -q '```mermaid' README.md || fail "the README has no architecture diagram"
+for theme in light dark; do
+  svg="docs/assets/architecture-${theme}.svg"
+  grep -q "${svg}" README.md || fail "the README does not show ${svg}"
+  grep -q '<svg' "${svg}" || fail "${svg} is missing or is not an SVG"
+done
 grep -q "${GIF}" README.md || fail "the README does not reference ${GIF}"
 [ -f "${GIF}" ] || fail "${GIF} is missing"
 head -c 6 "${GIF}" | grep -q 'GIF89a\|GIF87a' || fail "${GIF} is not a GIF"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Records the README demo: drives the portal in a real browser, then turns the
-# video into a GIF.
+# Records the portal in a real browser and turns the video into an uncut GIF.
+# docs/assets/make-demo.py cuts it into the demo of the README.
 #
 # It is not a verifier and nothing depends on it. It does create a real
 # repository and a real workload, because a demo of a platform that fakes the
@@ -12,8 +12,8 @@ cd "${ROOT}"
 [ -f .env ] && set -a && . ./.env && set +a
 
 CONTEXT="${KUBE_CONTEXT:-kind-idp-local}"
-OUT="${ROOT}/docs/assets/demo.gif"
 RECORDING="${ROOT}/backstage/demo/recording"
+OUT="${RECORDING}/uncut.gif"
 # Playwright ships an ffmpeg, but it is a minimal build whose only video filter
 # is scale - no fps, no setpts, no palettegen - so it cannot produce a decent
 # GIF. A full ffmpeg runs in a container instead, which also means this script
@@ -55,3 +55,4 @@ docker run --rm -v "${work}":/w -w /w "${FFMPEG_IMAGE}" \
 cp "${work}/out.gif" "${OUT}"
 
 echo "==> Wrote ${OUT} ($(du -h "${OUT}" | cut -f1))"
+echo "==> Next: set the times in docs/assets/make-demo.py and run it"

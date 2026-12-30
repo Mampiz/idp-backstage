@@ -540,8 +540,8 @@ discrepancy. Sharing a config would compromise both.
 Playwright ships an ffmpeg, but it is a minimal build whose only video filter is `scale`
 (no `fps`, no `setpts`, no `palettegen`) so it cannot produce a decent GIF. A full ffmpeg
 runs in a container, which keeps the script free of dependencies beyond what the repository
-already needs. The result is sped up and palette-quantised: a faithful real-time GIF of this
-flow would be tens of megabytes and nobody would watch it to the end.
+already needs. The first version was sped up and could not be followed. Since 2026-12-30
+`docs/assets/make-demo.py` cuts the loading pages, holds each step and adds a caption.
 
 **4. The verifier builds the template's docs, not just the platform's.**
 It renders the template into a temporary directory and runs mkdocs on the result, so a
