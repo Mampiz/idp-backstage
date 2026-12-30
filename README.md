@@ -68,8 +68,8 @@ Backstage opens on <http://localhost:3000>. [Getting started](docs/getting-start
 Each release publishes the two Go services as images for amd64 and arm64, with manifests for a cluster that already has webapp-operator:
 
 ```bash
-kubectl apply -f https://github.com/Mampiz/idp-backstage/releases/download/v0.1.0/status-api.yaml
-kubectl apply -f https://github.com/Mampiz/idp-backstage/releases/download/v0.1.0/scaffolder.yaml
+kubectl apply -f https://github.com/Mampiz/idp-backstage/releases/download/v0.1.1/status-api.yaml
+kubectl apply -f https://github.com/Mampiz/idp-backstage/releases/download/v0.1.1/scaffolder.yaml
 ```
 
 The scaffolder reads a GitHub token from the `scaffolder-github` secret (`make scaffolder-secret`) and creates repositories under the `GITHUB_OWNER` of its manifest. [platform-infra](https://github.com/Mampiz/platform-infra) deploys both this way.

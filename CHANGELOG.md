@@ -6,15 +6,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-30
+
 ### Changed
 - webapp-operator v1.0.0 -> v1.1.5.
+
+### Removed
+- The supplemental `events` ClusterRole, now part of the operator.
 
 ### Security
 - Go 1.26.12 and `golang.org/x/net` v0.64.0 in both services, to pick up CVE
   fixes, including CVE-2026-97044 (denial of service).
-
-### Removed
-- The supplemental `events` ClusterRole, now part of the operator.
 
 ## [0.1.0] - 2026-12-07
 
@@ -38,4 +40,5 @@ First release.
 ### Security
 - `golang.org/x/net` 0.60.0 in both Go services.
 
+[0.1.1]: https://github.com/Mampiz/idp-backstage/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Mampiz/idp-backstage/releases/tag/v0.1.0
