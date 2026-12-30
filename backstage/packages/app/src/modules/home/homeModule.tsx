@@ -5,16 +5,16 @@ import { MarkdownContent } from '@backstage/core-components';
 const content = `
 ## Welcome to Backstage! 👋
 
-Backstage is your developer portal — a single place to manage all your
+Backstage is your developer portal: a single place to manage all your
 software, services, and documentation.
 
 ### Quick Start
 
-- **Explore the catalog** — Browse all your organization's software in
+- **Explore the catalog**: Browse all your organization's software in
   the [Software Catalog](/catalog)
-- **Create something new** — Use a [Software Template](/create) to
+- **Create something new**: Use a [Software Template](/create) to
   scaffold a new project in minutes
-- **Read the docs** — Find technical documentation for any service
+- **Read the docs**: Find technical documentation for any service
   right from its catalog page
 
 ### Helpful Links

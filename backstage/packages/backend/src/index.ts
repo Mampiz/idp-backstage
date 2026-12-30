@@ -17,7 +17,7 @@ backend.add(import('@backstage/plugin-proxy-backend'));
 backend.add(import('@backstage/plugin-scaffolder-backend'));
 backend.add(import('@backstage/plugin-scaffolder-backend-module-github'));
 // Thin HTTP client for the Go scaffolder service. It holds no business logic;
-// see the file header and PROGRESS.md (F4) for why it exists at all.
+// see the file header and docs/build-log.md (F4) for why it exists at all.
 backend.add(import('./modules/scaffoldWebApp'));
 backend.add(
   import('@backstage/plugin-scaffolder-backend-module-notifications'),
@@ -38,7 +38,7 @@ backend.add(
   import('@backstage/plugin-catalog-backend-module-scaffolder-entity-model'),
 );
 // GitHub entity provider. Only does anything when catalog.providers.github is
-// configured; see PROGRESS.md (F1) for why that config is not filled in yet.
+// configured; see docs/build-log.md (F1) for why that config is not filled in yet.
 backend.add(import('@backstage/plugin-catalog-backend-module-github'));
 
 // See https://backstage.io/docs/features/software-catalog/configuration#subscribing-to-catalog-errors

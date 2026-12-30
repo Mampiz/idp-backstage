@@ -1,7 +1,7 @@
 # Contributing
 
-The full guide — repository layout, how to run the tests, what each end-to-end
-check actually proves, and how CI is split — lives in
+The full guide (repository layout, how to run the tests, what each end-to-end
+check actually proves, and how CI is split) lives in
 **[docs/contributing.md](docs/contributing.md)**.
 
 The short version:

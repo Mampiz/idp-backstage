@@ -11,7 +11,7 @@ POST https://api.github.com/repos/OWNER/NAME/git/trees: 404 Not Found []
 
 **The token is missing the `workflow` scope.** Scaffolded repositories contain
 `.github/workflows/ci.yml`, and GitHub refuses to write anything under
-`.github/workflows/` without it — reporting 404 rather than 403, which reads like
+`.github/workflows/` without it, reporting 404 rather than 403, which reads like
 the repository does not exist.
 
 ```bash
@@ -59,7 +59,7 @@ The response was **207 Multi-Status** and the repository is tagged
 `idp-provisioning-incomplete`.
 
 The repository was created and the custom resource could not be applied. Nothing
-is deleted automatically — deleting a GitHub repository is irreversible, and if
+is deleted automatically: deleting a GitHub repository is irreversible, and if
 the name was already taken it would destroy work that was never ours. The run is
 resumable instead:
 
@@ -87,7 +87,7 @@ Scaffolded services get it automatically. A component imported by hand needs it
 added to its `catalog-info.yaml`.
 
 If the tab is there but says **"No WebApp … in the cluster"**, the entity points
-at a custom resource that is not there — deleted, or never applied.
+at a custom resource that is not there: deleted, or never applied.
 
 ## The tab shows stale numbers
 

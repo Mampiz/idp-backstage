@@ -24,7 +24,7 @@ references outright, so an image you cannot pin is one the cluster will not run.
 A digest (`@sha256:…`) works too.
 
 The form checks this while you type, and the scaffolder checks it again before
-creating anything — a form is not a security boundary, and the API is callable
+creating anything: a form is not a security boundary, and the API is callable
 directly.
 
 Your service has not published an image of its own yet at the moment it is
@@ -48,7 +48,7 @@ mkdocs.yml + docs/   its own documentation
 
 The service has **no third-party dependencies**. The metrics endpoint writes
 Prometheus exposition format by hand, which is about sixty lines for a counter
-and a duration total — cheaper than a dependency, a `go.sum` to keep in sync and
+and a duration total, cheaper than a dependency, a `go.sum` to keep in sync and
 a supply chain to audit. Reach for `prometheus/client_golang` the day the metrics
 stop being trivial.
 
@@ -121,5 +121,5 @@ A local kind cluster has no `metrics-server`, so the HPA will report
 Nothing breaks. Every step is idempotent: an existing repository is not
 recreated, content is only pushed into a repository that has no commits of its
 own, and the custom resource is applied server-side. Re-submitting the same form
-is a no-op, which is also how a half-finished run is finished — see
+is a no-op, which is also how a half-finished run is finished. See
 [troubleshooting](troubleshooting.md#the-repository-exists-but-nothing-is-running).

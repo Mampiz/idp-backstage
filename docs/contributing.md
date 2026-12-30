@@ -43,7 +43,7 @@ against themselves.
 | `make verify-f0` | The operator reconciles a real `WebApp` into Ready pods, and refuses a `:latest` image |
 | `make verify-f1` | Backstage runs on Postgres, discovery reaches the catalog, and the data survives a database restart |
 | `make verify-f2` | The status API's replicas, image and condition match `kubectl` field by field |
-| `make verify-f3` | One request produces a real repository, a real custom resource and Ready pods — twice, idempotently |
+| `make verify-f3` | One request produces a real repository, a real custom resource and Ready pods, twice, idempotently |
 | `make verify-f4` | The software template does the same with nothing done by hand |
 | `make verify-f5` | A real browser opens the WebApp tab and watches it follow a `kubectl scale` |
 | `make verify-f6` | The documentation builds, the portal serves it, and the README carries the diagram and the demo |
@@ -68,10 +68,10 @@ Three of them are worth understanding before changing anything:
 
 Three workflows, split so a change in one part does not queue the others:
 
-- **`go`** — gofmt, `go vet`, build, `go test -race` and golangci-lint, as a
+- **`go`**: gofmt, `go vet`, build, `go test -race` and golangci-lint, as a
   matrix over the two modules.
-- **`backstage`** — install, type check, lint, unit tests.
-- **`e2e`** — stands up a real kind cluster, installs cert-manager and the
+- **`backstage`**: install, type check, lint, unit tests.
+- **`e2e`**: stands up a real kind cluster, installs cert-manager and the
   operator, and runs `verify-f0`. This is the job that proves the platform works;
   the unit tests only prove the code compiles and behaves in isolation.
 
@@ -95,5 +95,5 @@ with the upstream fix named.
 
 ## How this was built
 
-The build log, phase by phase with the reasoning and the dead ends, is in
-[`PROGRESS.md`](https://github.com/Mampiz/idp-backstage/blob/main/PROGRESS.md).
+Phase by phase, with the reasoning and the dead ends, in the
+[build log](build-log.md).

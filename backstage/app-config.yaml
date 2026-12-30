@@ -227,7 +227,7 @@ catalog:
     # GitHub discovery, served by the Go scaffolder service. Backstage's own
     # GithubEntityProvider only discovers organizations, and these repositories
     # live under a personal account, so the discovery is done in Go and handed
-    # over as a plain Location entity. See PROGRESS.md (F1).
+    # over as a plain Location entity. See docs/build-log.md (F1).
     - type: url
       target: http://localhost:30080/catalog/discovery
       rules:

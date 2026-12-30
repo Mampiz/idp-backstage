@@ -3,11 +3,11 @@
 How this platform was built, in the order it was built, with the reasoning behind
 each decision and the problems found on the way. It is an engineering log, not
 documentation: if you are trying to *use* the platform, start at
-[docs/](docs/index.md) or the [README](README.md).
+the [overview](index.md) or the [README](https://github.com/Mampiz/idp-backstage#readme).
 
 Work was organised in phases, and a phase was not considered done until a command
-exited zero. Those commands still exist and still run — see
-[contributing](docs/contributing.md#end-to-end-checks).
+exited zero. Those commands still exist and still run. See
+[contributing](contributing.md#end-to-end-checks).
 
 | Phase | What | State | Verifier |
 |-------|------|-------|----------|
@@ -21,7 +21,7 @@ exited zero. Those commands still exist and still run — see
 
 ---
 
-## F0 · BASE — ✅ passes
+## F0 · BASE: ✅ passes
 
 **Verifier:** `make verify-f0` → exit 0.
 A full rebuild from nothing (`make cluster-down && make bootstrap && make verify-f0`)
@@ -99,7 +99,7 @@ by accident.
 
 ---
 
-## F1 · BACKSTAGE BASE — ✅ passes
+## F1 · BACKSTAGE BASE: ✅ passes
 
 **Verifier:** `make verify-f1` → exit 0. It checks that Backstage boots against Postgres
 (not SQLite), that both frontend and backend answer, that the catalog serves the
@@ -187,7 +187,7 @@ no logic at all: it is a URL in `app-config.yaml`.
 
 ---
 
-## F2 · STATUS API — ✅ passes
+## F2 · STATUS API: ✅ passes
 
 **Verifier:** `make verify-f2` → exit 0. It runs the unit tests, applies a real WebApp to
 the cluster, starts the service against it, and then compares what the API says against
@@ -256,7 +256,7 @@ the uid behind that name.
 
 ---
 
-## F3 · SCAFFOLDER SERVICE — ✅ passes
+## F3 · SCAFFOLDER SERVICE: ✅ passes
 
 **Verifier:** `make verify-f3` → exit 0. It creates a real repository in a real GitHub
 account and a real workload in the cluster, then checks that the scaffolded files are
@@ -358,7 +358,7 @@ before anyone's repository is half provisioned. Both behaviours are covered by t
 
 ---
 
-## F4 · SOFTWARE TEMPLATE — ✅ passes
+## F4 · SOFTWARE TEMPLATE: ✅ passes
 
 **Verifier:** `make verify-f4` → exit 0.
 
@@ -367,7 +367,7 @@ and pods come out, with nothing done by hand". A mouse cannot be scripted, but t
 only a client of the scaffolder API: submitting it executes the template through
 `POST /api/scaffolder/v2/tasks`. The verifier drives that exact path with the exact values
 the form would send, so the same thing is proven. It also asserts that the form itself is
-right — every field present, `owner` on the OwnerPicker, `repoUrl` on the RepoUrlPicker —
+right (every field present, `owner` on the OwnerPicker, `repoUrl` on the RepoUrlPicker)
 because driving the API would otherwise pass even if the form were broken.
 
 Proof of the last run: [Mampiz/idp-template-demo](https://github.com/Mampiz/idp-template-demo)
@@ -378,7 +378,7 @@ step.
 
 Both options were real, and the choice is not obvious.
 
-**The proxy route** (`http:backstage:request`) is **not in Backstage core** — verified in
+**The proxy route** (`http:backstage:request`) is **not in Backstage core**: verified in
 1.54: the only actions the core scaffolder backend ships are `dry-run`, `execute-template`,
 `get-scaffolder-task-logs`, `list-scaffolder-actions` and `list-scaffolder-tasks`. It comes
 from `@roadiehq/scaffolder-backend-module-http-request`, a maintained community module
@@ -395,7 +395,7 @@ genuinely attractive under the project's design rule.
 2. **The error surface is the whole point.** The Go service answers 400 with a list of
    validation problems and **207 with a documented half-finished state**. Turning those into
    something a person can act on with a generic action means `if` conditions on
-   `steps.x.output.code` inside YAML — which is logic, in the least testable place in the
+   `steps.x.output.code` inside YAML, which is logic, in the least testable place in the
    stack. In TypeScript it is five lines and five unit tests.
 3. One less third-party dependency in the provisioning path.
 
@@ -432,7 +432,7 @@ now that a real one exists.
 
 ---
 
-## F5 · WEBAPP STATUS PLUGIN — ✅ passes
+## F5 · WEBAPP STATUS PLUGIN: ✅ passes
 
 **Verifier:** `make verify-f5` → exit 0. Seven steps, ending in a real browser: it opens the
 entity page, asserts the tab renders what `kubectl` reports, then scales the custom resource
@@ -460,7 +460,7 @@ this ever needs sub-second latency, the stream belongs in the Go service, not in
 browser. The interval is one constant, so changing the decision is a one-line change.
 
 **3. The UI does not collapse numbers that are genuinely different.**
-Desired and effective replicas are shown separately whenever they diverge — with autoscaling
+Desired and effective replicas are shown separately whenever they diverge: with autoscaling
 on, the operator hands the Deployment's replica count to the HPA, so "2 desired" and
 "7 running" are both true and mean different things. A rollout shows both the running image
 and the one being rolled out to. Collapsing either would make the tab lie at exactly the
@@ -487,7 +487,7 @@ the same thing in the only place it can be.
 
 The unit tests prove the component renders the right strings; only a browser proves the tab
 actually mounts and updates. Backstage's `generateProjects()` hard-defaults Playwright to the
-`chrome` channel — a system-wide Google Chrome that needs root to install — and passing
+`chrome` channel (a system-wide Google Chrome that needs root to install) and passing
 `channel: undefined` does not help because the helper resolves it with `??` and falls back to
 `"chrome"` again. The config now removes the key entirely unless `PLAYWRIGHT_CHANNEL` asks
 for one, which selects Playwright's own bundled chromium.
@@ -495,13 +495,13 @@ for one, which selects Playwright's own bundled chromium.
 That bundled chromium is still missing four shared objects
 (`libnspr4`, `libnss3`, `libnssutil3`, `libasound`), and `playwright install-deps` shells out
 to apt as root. `infra/scripts/playwright-libs.sh` fetches the three packages with
-`apt-get download` — which needs no privileges, it only downloads `.deb` files — unpacks them
+`apt-get download` (which needs no privileges, it only downloads `.deb` files) unpacks them
 into a prefix under `node_modules/.cache`, and prints the `LD_LIBRARY_PATH` to use. No root
 anywhere, and nothing outside the repository is touched.
 
 ---
 
-## F6 · WRAP-UP — ✅ passes
+## F6 · WRAP-UP: ✅ passes
 
 **Verifier:** `make verify-f6` → exit 0. It builds the platform's documentation with the
 same mkdocs image the portal uses, renders the service template and builds *its*
@@ -510,7 +510,7 @@ README carries the diagram and a real GIF of a sensible size.
 
 ### What I did
 
-- **TechDocs for the platform**: `mkdocs.yml` at the repository root and five pages —
+- **TechDocs for the platform**: `mkdocs.yml` at the repository root and five pages:
   overview, how it works, the phases and their verifiers, running it locally, and the
   decisions worth arguing about.
 - **TechDocs for every scaffolded service**: the template now ships an `mkdocs.yml` and two
@@ -537,8 +537,8 @@ pauses and a single scripted path; the other wants speed and failure on the firs
 discrepancy. Sharing a config would compromise both.
 
 **3. The GIF is built with a containerised ffmpeg.**
-Playwright ships an ffmpeg, but it is a minimal build whose only video filter is `scale` —
-no `fps`, no `setpts`, no `palettegen` — so it cannot produce a decent GIF. A full ffmpeg
+Playwright ships an ffmpeg, but it is a minimal build whose only video filter is `scale`
+(no `fps`, no `setpts`, no `palettegen`) so it cannot produce a decent GIF. A full ffmpeg
 runs in a container, which keeps the script free of dependencies beyond what the repository
 already needs. The result is sped up and palette-quantised: a faithful real-time GIF of this
 flow would be tens of megabytes and nobody would watch it to the end.
@@ -554,9 +554,9 @@ than in somebody's new repository.
 
 Three workflows, split so a change in one part does not queue the others:
 
-- **`go`** — gofmt, `go vet`, build, `go test -race` and golangci-lint, as a matrix over
+- **`go`**: gofmt, `go vet`, build, `go test -race` and golangci-lint, as a matrix over
   the two Go modules.
-- **`backstage`** — install, type check, lint and unit tests.
-- **`e2e`** — stands up a real kind cluster, installs cert-manager and the operator and
+- **`backstage`**: install, type check, lint and unit tests.
+- **`e2e`**: stands up a real kind cluster, installs cert-manager and the operator and
   runs the F0 verifier. This is the workflow that actually proves the platform works;
   the unit tests only prove the code compiles and behaves in isolation.

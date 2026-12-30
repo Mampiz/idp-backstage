@@ -3,7 +3,7 @@
 Create a service from a form and it is running in Kubernetes before you have
 finished reading the confirmation page. One step produces a GitHub repository
 with CI, a container build and health endpoints, **and** a workload on the
-cluster — no manifest to copy, no second tool, no ticket to the platform team.
+cluster: no manifest to copy, no second tool, no ticket to the platform team.
 
 ![The catalog](assets/catalog.png)
 
@@ -66,13 +66,13 @@ describe:
 
 ## Where to go next
 
-- **[Getting started](getting-started.md)** — run the whole platform on your
+- **[Getting started](getting-started.md)**: run the whole platform on your
   machine in about five minutes.
-- **[Creating a service](creating-a-service.md)** — the form, what lands in your
+- **[Creating a service](creating-a-service.md)**: the form, what lands in your
   repository, and how to change what runs.
-- **[Architecture](architecture.md)** — the components and why each one exists.
-- **[Troubleshooting](troubleshooting.md)** — the failures you are most likely to
+- **[Architecture](architecture.md)**: the components and why each one exists.
+- **[Troubleshooting](troubleshooting.md)**: the failures you are most likely to
   hit, and what they actually mean.
-- **[Design decisions](decisions.md)** — the choices that were not obvious.
-- **[Contributing](contributing.md)** — repository layout, tests, and how to run
+- **[Design decisions](decisions.md)**: the choices that were not obvious.
+- **[Contributing](contributing.md)**: repository layout, tests, and how to run
   them.

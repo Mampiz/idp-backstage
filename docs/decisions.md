@@ -26,7 +26,7 @@ is a cost worth paying to never delete something we did not create.
 ## GitHub discovery does not work for personal accounts
 
 Backstage's `GithubEntityProvider` can only discover repositories inside an
-organization — every GraphQL query it issues is `organization(login: $org)`, and
+organization: every GraphQL query it issues is `organization(login: $org)`, and
 against a user account it returns `NOT_FOUND`. This is not a configuration
 problem; the capability does not exist.
 
@@ -52,7 +52,7 @@ The custom action won anyway, for one reason that matters: the Go service answer
 `400` with a list of validation problems and `207` with a documented
 half-finished state. Turning those into something a person can act on with a
 generic HTTP action means `if` conditions on a status code **inside template
-YAML** — logic, in the least testable place in the stack. In TypeScript it is five
+YAML**: logic, in the least testable place in the stack. In TypeScript it is five
 lines and five unit tests.
 
 The action holds no business logic. Validation, ordering, idempotency and the
@@ -95,7 +95,7 @@ handled on this side:
   supplemental ClusterRole until operator v1.1.3 added the rule.
 
 Its shipped sample also uses `nginx:latest`, which its own validating webhook
-rejects — the official example does not pass its own validation.
+rejects: the official example does not pass its own validation.
 
 ## Two racing conditions that only CI found
 

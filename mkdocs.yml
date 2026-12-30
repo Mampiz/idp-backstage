@@ -11,6 +11,7 @@ nav:
   - Troubleshooting: troubleshooting.md
   - Design decisions: decisions.md
   - Contributing: contributing.md
+  - Build log: build-log.md
 
 markdown_extensions:
   - admonition

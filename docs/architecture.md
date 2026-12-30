@@ -50,7 +50,7 @@ and turn status codes into readable messages.
 
 ## The components
 
-### scaffolder — Go
+### scaffolder (Go)
 
 Owns everything the platform does against GitHub.
 
@@ -62,14 +62,14 @@ idempotent.
 **`GET /catalog/discovery`** lists the account's repositories, keeps the ones
 carrying a `catalog-info.yaml`, and returns them as a Backstage `Location`
 entity. It exists because Backstage's own GitHub discovery only works for
-organizations — see
+organizations. See
 [the decision](decisions.md#github-discovery-does-not-work-for-personal-accounts).
 
 It runs inside the cluster because applying a custom resource needs cluster
 credentials. Its GitHub token arrives through a Secret created from an
 environment variable and piped into `kubectl`, never through a file.
 
-### status-api — Go
+### status-api (Go)
 
 Reads `WebApp` custom resources through the **dynamic client** and the
 Deployments the operator creates through the typed one, both behind shared
@@ -81,12 +81,12 @@ GET /api/webapps/{namespace}/{name} one, with its Available condition
 GET /healthz /readyz /metrics
 ```
 
-Reads never touch the API server — they are answered from an in-memory cache kept
+Reads never touch the API server: they are answered from an in-memory cache kept
 current by a watch. Readiness is tied to cache sync, because serving an empty
 list from a cold cache would read as "there are no WebApps", which is a very
 different answer from "not ready yet".
 
-### webapp-status — TypeScript
+### webapp-status (TypeScript)
 
 Adds the **WebApp** tab to entities carrying the
 `platform.miportfolio.com/webapp` annotation. It reads the status API through
@@ -102,7 +102,7 @@ each status code into something a person can act on. It holds no business logic.
 The operator is consumed, never modified. Three of its behaviours shape the
 platform around it:
 
-- **Its children are named with a suffix** — `<name>-deployment`, `-service`,
+- **Its children are named with a suffix**: `<name>-deployment`, `-service`,
   `-autoscaler`. The status API does not rely on that: it matches on the owner
   reference, which is the real contract and survives a rename.
 - **Its validating webhook rejects `:latest`** and implicit tags. The scaffolder

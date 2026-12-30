@@ -1,7 +1,7 @@
 # Getting started
 
 Everything runs on your machine: a local Kubernetes cluster, the operator, two
-Go services and Backstage. Nothing touches a remote cluster at any point — the
+Go services and Backstage. Nothing touches a remote cluster at any point: the
 tooling pins the kind context explicitly and refuses to run against an API
 server that is not local.
 
@@ -19,7 +19,7 @@ server that is not local.
 ## The GitHub token
 
 The platform creates repositories, so it needs a token. It is never written to
-disk — not even to the gitignored `.env` — and is read from the environment by
+disk (not even to the gitignored `.env`) and is read from the environment by
 everything that needs it.
 
 ```bash
@@ -31,7 +31,7 @@ export GITHUB_TOKEN=$(gh auth token)
 !!! warning "The `workflow` scope is not optional"
 
     Scaffolded repositories contain `.github/workflows/ci.yml`, and GitHub
-    refuses to write anything under `.github/workflows/` without that scope —
+    refuses to write anything under `.github/workflows/` without that scope:
     reporting a bare **404** that reads like a missing repository. The `gh` CLI
     does not request it by default. A classic PAT works too, with `repo`,
     `workflow` and `read:org`.

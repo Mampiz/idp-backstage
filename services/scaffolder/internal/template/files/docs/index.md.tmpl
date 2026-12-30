@@ -23,7 +23,7 @@ restart loop; readiness is where "cannot serve right now" belongs.
 
 This service uses the standard library only. The metrics endpoint writes
 Prometheus exposition format by hand, which is about sixty lines for a counter
-and a duration total — cheaper than a dependency, a `go.sum` to keep in sync and
+and a duration total, cheaper than a dependency, a `go.sum` to keep in sync and
 a supply chain to audit. Reach for `prometheus/client_golang` the day the metrics
 stop being trivial.
 
